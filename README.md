@@ -4,24 +4,6 @@ Programa de consola en Java para hacer reservas de vuelos contra una base de dat
 Permite buscar o dar de alta un cliente y ver sus reservas anteriores, elegir el aeropuerto de origen y el vuelo, 
 añadir uno o varios pasajeros con su asiento, calcular el precio de cada billete y guardar la reserva confirmada.
 
-## Entidades y configuración
-
-- En cada entidad he puesto `@Entity`, `@Table` y `@Column` con los nombres de las tablas y columnas del esquema 
-  `gestion_vuelos`. Los ids son `@GeneratedValue(strategy = GenerationType.IDENTITY)` porque en la base de datos son 
-  columnas `IDENTITY`.
-- Los enums (`EstadoReserva`, `EstadoVuelo`, `ClaseAsiento`, `RolTripulante`) van con `@Enumerated(EnumType.STRING)`, 
-  para que se guarde el nombre y no el número.
-- Las relaciones son:
-    - Cliente → reservas: `@OneToMany(mappedBy = "cliente")`.
-    - Reserva → pasajeros y pasajero → billetes: `@OneToMany` con `cascade = CascadeType.ALL`, para que se guarden solos 
-      al guardar la reserva.
-    - Vuelo → tripulación: `@ManyToMany` con `@JoinTable` sobre la tabla `asignacion_tripulacion`.
-    - El resto (origen, destino, avión, asiento...) son `@ManyToOne` con `FetchType.LAZY`.
-- En los `@ManyToOne` he puesto `@ToString.Exclude` y `@EqualsAndHashCode.Exclude`. Como uso `@Data` de Lombok y las 
-  relaciones van en los dos sentidos, si no se excluyen el `toString()` del cliente llama al de la reserva y el de la 
-  reserva al del cliente, y así sin parar hasta que da un `StackOverflowError`.
-- Todas las entidades están añadidas con `<mapping class="..."/>` en el `hibernate.cfg.xml`.
-
 ## 1. Buscar el cliente y ver sus reservas
 
 Lo primero que hace el programa es pedir un DNI.
@@ -99,5 +81,4 @@ Para guardar la reserva, en **`ReservaService.save`**:
   sale al siguiente.
 - Comprobar los precios con un adulto, con un niño y con un cliente con más de 3 reservas.
 - Meter dos pasajeros con el mismo DNI en la misma reserva para que falle el guardado, y comprobar en la base de datos 
-  que no se ha guardado ni la reserva ni ningún pasajero, o sea, que el rollback funciona.
   que no se ha guardado ni la reserva ni ningún pasajero, o sea, que el rollback funciona.
