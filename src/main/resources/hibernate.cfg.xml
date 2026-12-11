@@ -19,5 +19,15 @@
         </property>
         <property name="show_sql">false</property>
 
+        <mapping class="org.educa.entity.AeropuertoEntity"/>
+        <mapping class="org.educa.entity.AvionEntity"/>
+        <mapping class="org.educa.entity.TripulanteEntity"/>
+        <mapping class="org.educa.entity.ClienteEntity"/>
+        <mapping class="org.educa.entity.ReservaEntity"/>
+        <mapping class="org.educa.entity.PasajeroEntity"/>
+        <mapping class="org.educa.entity.VueloEntity"/>
+        <mapping class="org.educa.entity.AsientoEntity"/>
+        <mapping class="org.educa.entity.BilleteEntity"/>
+
     </session-factory>
 </hibernate-configuration>
